@@ -79,6 +79,7 @@ REPO = os.environ.get("BOARD_REPO") or PROJECT.get("repo", "")               # "
 REPO_URL = "https://github.com/%s/" % REPO if REPO else ""
 # The first line of every signed owner message. A project whose board already runs with another one keeps it here, or old clients stop verifying.
 OWNER_DOMAIN = PROJECT.get("owner_domain") or "board-owner-v2"
+FULL_SUITE = PROJECT.get("full_suite") or "code/tests.cpp"  # the status page's split: module drivers are modtests/*.cpp beside it
 REPORT_TO = os.environ.get("BOARD_PM") or PROJECT.get("pm") or "lead-agent"  # the one agent a stopped agent may still report to
 def build_of(data):
     """The first 8 hex of the sha256 of a file's bytes, CRLF read as LF: the same commit checked out with autocrlf on one machine and not on another is the
