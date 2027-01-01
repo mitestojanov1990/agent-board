@@ -26,6 +26,8 @@ If the project already has `AGENTS.md` or `CLAUDE.md`, add the template's lines 
 Then edit:
 - `tools/agent-board/project.json`: `repo` is `owner/name` on GitHub; `pm` is the lead agent's name.
   `owner_domain` is only for a board that already signs owner messages with its own first line.
+  Also optional: `roster_doc` (the human roster table, default `docs/ROSTER.md`) and `full_suite` (the test
+  file the status page counts module drivers against, default `code/tests.cpp`).
 - `tools/agent-board/roster.json` and `docs/ROSTER.md`: your agents. Keep the two the same. Roles are `PM`, `AUTHOR`, `R1`, `R2`, `RUNNER`.
 - `docs/rules/ci.md`: your build and test commands.
 
