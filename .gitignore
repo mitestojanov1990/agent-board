@@ -6,3 +6,5 @@ owner-key
 sessions/
 wait.log
 __pycache__/
+owner-pub
+timing.log

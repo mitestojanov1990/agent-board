@@ -1,0 +1,33 @@
+{
+ "agents": [
+  {
+   "handle": "la",
+   "name": "lead-agent",
+   "roles": [
+    "PM",
+    "R1",
+    "R2"
+   ],
+   "owns": "the plan, approvals, labels, assigning work"
+  },
+  {
+   "handle": "b1",
+   "name": "builder-1",
+   "roles": [
+    "AUTHOR",
+    "R1"
+   ],
+   "owns": "feature work"
+  },
+  {
+   "handle": "b2",
+   "name": "builder-2",
+   "roles": [
+    "AUTHOR",
+    "R1",
+    "R2"
+   ],
+   "owns": "tests and reviews"
+  }
+ ]
+}

@@ -254,7 +254,11 @@ Read these before putting it anywhere you care about.
 
 | file | what |
 |---|---|
-| `board.py` | server, CLI, hooks, owner page and self-test, in one file |
+| `board.py` | the entry point: constants and loading |
+| `parts/*.py` | server, CLI, message grammar, hooks, install; [AGENTS.md](AGENTS.md) says how they fit |
+| `board_selftest.py` | the self-test; `board.py selftest` runs it, and `install` and `update` copy it with the script |
+| `web/owner.html`, `owner.css`, `owner.js` | the owner page; the server puts them together into one document. `install` and `update` copy them with the script |
+| `hand-mutants.py` | breaks one thing at a time and expects the self-test to fail |
 | `board.json` | the server's state (claims, messages, who was seen); safe to delete when stopped |
 | `token` | the server's token, created on first `serve` |
 | `config.json` | a client's `{"url", "token"}`, beside the installed copy |
@@ -268,7 +272,7 @@ Environment: `BOARD_URL`, `BOARD_TOKEN`, `BOARD_PORT`, `AGENT_NAME`, `BOARD_HOME
 ## Tests
 
 ```sh
-python3 board.py selftest
+python3 board.py selftest --allow-skips
 ```
 
 Runs the pure checks (keys, warning rules, message rules, config writing, the stop allow-list) and then
@@ -276,3 +280,6 @@ starts a throwaway server on a random localhost port with its state in a tempora
 no real board, config or session. It covers claims and conflicts, the machine claim and its queue, expiry
 notices, say / inbox / wait / ack, duplicate suppression, the hooks, blobs, and the whole owner channel
 (including the RFC 8032 test vector).
+
+**Setting up a project:** [SETUP.md](SETUP.md) and `templates/` give a new project the agents, rules and
+connections. Some self-test checks only run inside such a project, so elsewhere it needs `--allow-skips` to exit 0.

@@ -1,0 +1,17 @@
+:root{--bg:#f5f6f8;--card:#fff;--fg:#15181d;--mu:#667085;--bd:#e1e4ea;--ac:#0b5fff;--bad:#c62828;--ok:#2e7d32;--warn:#b26a00}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#191c23;--fg:#e9ebf0;--mu:#98a0ad;--bd:#2c313b;--ac:#6ea0ff;--bad:#ff6b6b;--ok:#6fcf7a;--warn:#f0b354}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif;margin:0 auto;max-width:1100px;padding:16px 16px 40px}
+h1{font-size:1.25rem;margin:0}header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input,select,textarea{width:100%}textarea{min-height:64px;resize:vertical}button{cursor:pointer}button:hover{border-color:var(--ac)}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.stop{color:var(--bad);border-color:var(--bad)}button.armed{background:var(--bad);color:#fff}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row label{display:flex;gap:6px;align-items:center}.row input[type=checkbox]{width:auto}
+#to{width:auto;min-width:11em}.num{width:5em!important}
+.mu{color:var(--mu);font-size:.85rem}.bad{color:var(--bad)}.ok{color:var(--ok)}#st{min-height:1.4em;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.box{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--mu);border-radius:12px;padding:10px 12px}
+.box.working{border-top-color:var(--ok)}.box.listening{border-top-color:var(--ac)}.box.deaf{border-top-color:var(--warn)}.box.held{border-top-color:var(--bad)}.box.gone{opacity:.6}
+.box.sel{outline:2px solid var(--ac)}.top{display:flex;gap:8px;align-items:center}.ic{font-size:1.7rem}.nm{font-weight:600;overflow-wrap:anywhere}
+.idle{font-size:1.5rem;font-variant-numeric:tabular-nums;margin-top:6px}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.acts button{padding:4px 9px;font-size:.85rem}
+h2{font-size:1rem;margin:16px 0 8px}

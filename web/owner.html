@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board owner channel</title>
+<style>
+__CSS__</style></head><body>
+<header><h1>Board owner channel</h1><span id="sum" class="mu">loading</span></header>
+<div class="panel">
+<div class="row" style="margin-top:0"><label for="to" class="mu">To</label><select id="to"><option value="all">all agents</option></select>
+<button data-quick="work">&#128188; Get work from PM</button><button data-quick="status">&#128221; Report status</button><button data-quick="wait">&#128276; Start a wait</button></div>
+<div class="row"><textarea id="txt" placeholder="Message, or the reason for STOP / PAUSE / RESUME (Ctrl or Cmd + Enter sends)" aria-label="Message"></textarea></div>
+<div class="row"><button class="p" id="send">Send</button><button id="poke" title="a fixed urgent message: look at the board now, answer what is addressed to you, start a wait">Poke</button><button id="pokeidle" title="poke every agent whose wait is open and that is not working">Poke all idle</button>
+<button id="pause">Pause</button><button id="resume">Resume</button><button class="stop" id="stop">STOP</button>
+<label><input type="checkbox" id="urg"> urgent</label><label class="mu">stop/pause minutes <input id="ttl" class="num" type="number" min="0" max="1440" value="0" title="0 = until Resume"></label></div>
+<div class="row"><label><input type="checkbox" id="auto"> auto-poke listening agents idle over</label><input id="automin" class="num" type="number" min="5" max="1440" value="15" aria-label="auto-poke minutes"><span class="mu">min (page must stay open; costs tokens)</span></div>
+<div id="st" role="status"></div>
+</div>
+<details id="setup" class="panel"><summary>Owner private key <span id="keyok" class="mu"></span></summary>
+<p class="mu">Messages are signed with this key and shown to agents as <b>OWNER (verified)</b>. It stays in this browser; only signatures leave it. It is saved as soon as you paste it.</p>
+<div class="row"><input id="key" type="password" autocomplete="off" aria-label="Owner private key, 64 hex characters" style="flex:1;min-width:200px"><button id="save">Save</button><button id="forget">Forget</button></div></details>
+<div id="roll" class="grid">-</div>
+<p class="mu">Blue: waiting, a poke wakes it. Green: working. Amber: no wait, so it cannot be woken by anything on the board; open its own chat. Red: stopped or paused.</p>
+<details id="offline" class="panel"><summary id="offsum">Gone for over an hour</summary><div id="gone" class="grid" style="margin-top:10px"></div></details>
+<h2>Stopped or paused now</h2><div id="ctl" class="mu">-</div>
+<script>
+__JS__</script></body></html>
