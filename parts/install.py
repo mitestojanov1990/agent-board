@@ -143,8 +143,15 @@ def copy_beside(home):
     if os.path.exists(os.path.join(HERE, "project.json")):
         shutil.copyfile(os.path.join(HERE, "project.json"), os.path.join(home, "project.json"))
     # roster.json only where there is none: a host may have edited its own.
-    if os.path.exists(os.path.join(HERE, "roster.json")) and not os.path.exists(os.path.join(home, "roster.json")):
-        shutil.copyfile(os.path.join(HERE, "roster.json"), os.path.join(home, "roster.json"))
+    mine, theirs = os.path.join(HERE, "roster.json"), os.path.join(home, "roster.json")
+    if os.path.exists(mine):
+        if not os.path.exists(theirs):
+            shutil.copyfile(mine, theirs)
+        else:
+            with open(mine, "rb") as a, open(theirs, "rb") as b:
+                same = a.read().replace(b"\r\n", b"\n") == b.read().replace(b"\r\n", b"\n")
+            if not same:
+                print("NOTE: %s differs from this checkout's roster.json and was LEFT as it is; an agent added there is unknown to this board until you copy it." % theirs)
     os.makedirs(os.path.join(home, "web"), exist_ok=True)
     for name in WEB_FILES:
         shutil.copyfile(os.path.join(HERE, "web", name), os.path.join(home, "web", name))
@@ -189,8 +196,8 @@ def cmd_update(a):
     import shutil
     os.makedirs(home, exist_ok=True)
     was = installed_build(target)
+    copy_beside(home)      # first: a hook that runs in between must not find a new script without its parts
     shutil.copyfile(os.path.abspath(__file__), target)
-    copy_beside(home)
     print("updated %s to v%d, build %s (was %s)." % (target, VERSION, BUILD, was))
     if action == "unchecked":
         print("NOTE: NOT CHECKED against main: %s. This copy may be older than main's." % note)
@@ -207,8 +214,8 @@ def cmd_install(a):
     os.makedirs(home, exist_ok=True)
     if os.path.abspath(__file__) != os.path.abspath(target):
         import shutil
+        copy_beside(home)      # first: a hook that runs in between must not find a new script without its parts
         shutil.copyfile(os.path.abspath(__file__), target)
-        copy_beside(home)
         print("copied board.py, parts/, web/ and the self-test to " + target)
     cmd = '"%s" "%s" hook' % (sys.executable, target)
     path = os.path.join(os.path.expanduser("~"), ".claude", "settings.json")
