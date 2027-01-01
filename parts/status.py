@@ -267,7 +267,7 @@ def split_calls(text, anchor):
 
 
 def split_counts(full_text, driver_texts):
-    """THE SPLIT: how many of the full suite's test functions some module driver calls. The full suite's list is the calls after its first `InitTestPlatform();` in code/proj_tests.cpp; a driver's
+    """THE SPLIT: how many of the full suite's test functions some module driver calls. The full suite's list is the calls after its first `InitTestPlatform();` in FULL_SUITE; a driver's
     are the calls in its `main`. {"total", "covered", "uncovered": [names], "driver_only": [called by a driver, not by the full suite], "by_driver": {name: calls}}. Pure."""
     full = split_calls(full_text, r"InitTestPlatform\(\);")
     by = {name: split_calls(t, r"^main\(") for name, t in driver_texts.items()}
@@ -276,9 +276,9 @@ def split_counts(full_text, driver_texts):
 
 
 def split_from_repo(root):
-    """split_counts of this repository's code/proj_tests.cpp and code/modtests/*.cpp, or None if they are not there."""
-    full = os.path.join(root, "code", "proj_tests.cpp")
-    mods = os.path.join(root, "code", "modtests")
+    """split_counts of this repository's FULL_SUITE and modtests/*.cpp beside it, or None if they are not there."""
+    full = os.path.join(root, *FULL_SUITE.split("/"))
+    mods = os.path.join(os.path.dirname(full), "modtests")
     if not os.path.exists(full) or not os.path.isdir(mods):
         return None
     texts = {}

@@ -560,13 +560,14 @@ def selftest_boardcode(ok, tmp):
        roster_find(rows, "@w3")["name"] == "win-agent-3" and roster_find(rows, "win-agent-3")["handle"] == "w3" and roster_find(rows, "nobody") is None)
     ok("every role a roster row names has a role prompt", all(x in ROLE_PROMPTS for row in rows for x in row["roles"]))
     ok("handles and names are unique", len({x["handle"] for x in rows}) == len(rows) == len({x["name"] for x in rows}))
-    docs = os.path.join(HERE, "..", "..", "docs", "ROSTER.md")
+    named = PROJECT.get("roster_doc") or "docs/ROSTER.md"     # the project's human roster
+    docs = os.path.join(HERE, "..", "..", named)
     mine = os.path.join(HERE, "roster.json")
     if os.path.exists(docs) and os.path.exists(mine):
         with open(docs, encoding="utf-8") as f:
             table = f.read()
         gone = [x["name"] for x in load_roster(mine)[0] if x["name"] not in table]
-        ok("every name in the project's roster.json is also in docs/ROSTER.md (the human roster) (missing: %s)" % ", ".join(gone), not gone)
+        ok("every name in the project's roster.json is also in %s (the human roster) (missing: %s)" % (named, ", ".join(gone)), not gone)
     else:
         ok.skip("every roster name is also in docs/ROSTER.md", "no docs/ROSTER.md and roster.json in a project checkout")
     path = os.path.join(tmp, "roster.json")
@@ -3021,7 +3022,7 @@ def selftest_status_svg(ok):
     ok("the status page block carries a Split line with the count and the names no driver calls, and the one only a driver calls",
        "**Split**: 2 of 4 full-suite test functions are called by a module driver (50%); 2 are in no driver yet: TestC, TestD; in a driver but not in the full suite: TestQ" in sb)
     realroot = repo_root()
-    if realroot and os.path.exists(os.path.join(realroot, "code", "proj_tests.cpp")):       # parser rot guard: if proj_tests.cpp is restructured and the anchor stops matching, the split would silently read 0
+    if realroot and os.path.exists(os.path.join(realroot, *FULL_SUITE.split("/"))):       # parser rot guard: if the suite file is restructured and the anchor stops matching, the split would silently read 0
         rs = split_from_repo(realroot)
         ok("on this repository's real sources the split reads more than 100 full-suite test functions and some driver covers some of them", bool(rs) and rs["total"] > 100 and rs["covered"] > 0)
     else:
